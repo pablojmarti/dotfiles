@@ -19,6 +19,8 @@
       "python3",
       "py3-pytest",
       "tzdata",
+      "rust",
+      "cargo",
       "openssh",
       "git",
       "build-base",

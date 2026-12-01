@@ -320,6 +320,8 @@ function sanitizeEnv(env: NodeJS.ProcessEnv | undefined): Record<string, string>
 	for (const [key, value] of Object.entries(env)) {
 		if (typeof value === "string") result[key] = value;
 	}
+	// The host TMPDIR (/var/folders/... on macOS) does not exist in the guest; rustc fails without a real temp dir.
+	result.TMPDIR = "/tmp";
 	return result;
 }
 
