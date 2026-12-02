@@ -17,7 +17,5 @@
   "extensions": [
     "+builtin:tool-search"
   ],
-  "packages": [
-    "git:github.com/obra/superpowers"
-  ]
+  "packages": []
 }

@@ -7,7 +7,7 @@ Idea: $@
 If no idea is given above, find one in docs/FEATURES.md: list, numbered, every line under the Ideas heading and every entry elsewhere that is not in the form `- [ ] **Name** — one sentence.` (those are notes I typed in myself). Run `sh scripts/check-docs.sh` if it exists: its "not in the form" lines name them. Ask me which one to plan, and wait. A line that describes something broken (an error, a failing test, a log) is not an idea: tell me to run /bugreport with it, and do not plan it. Then go on with the one I pick as the idea.
 
 Break this idea into small features. Running /plan is asking for a plan file.
-Change no source or test files. Do not use the brainstorming or writing-plans skills; this command replaces them.
+Change no source or test files.
 
 0. The design comes first.
    - If the idea above is the path of a file in docs/designs/ or docs/decisions/, read it: it is my design, and the idea is what it describes. The plan may name only the state, files and functions the design names. If a feature needs one more, stop and ask me; never add it yourself. In step 1, skip every question the design answers.
