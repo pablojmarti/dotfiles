@@ -115,7 +115,7 @@ return {
   },
   {
     "nvim-telescope/telescope.nvim",
-    version = "0.1.8",
+    version = "0.2.*", -- 0.1.x calls nvim-treesitter's removed ft_to_lang (breaks with treesitter `main`)
     dependencies = {
       {"nvim-lua/plenary.nvim"}
     }
@@ -130,6 +130,39 @@ return {
 
   { "mbbill/undotree" },
   { "tpope/vim-fugitive" },
+  {
+    "yetone/avante.nvim",
+    event = "VeryLazy",
+    version = false, -- avante recommends tracking latest, not tagged releases
+    build = "make",
+    opts = {
+      -- Runs Claude Code via ACP (claude-agent-acp), so it uses the `claude` CLI login
+      -- (Pro/Max subscription). Keep ANTHROPIC_API_KEY unset or it bills the API instead.
+      provider = "claude-code",
+      acp_providers = {
+        ["claude-code"] = {
+          command = "claude-agent-acp",
+          args = {},
+          env = {
+            NODE_NO_WARNINGS = "1",
+            HOME = os.getenv("HOME"), -- needed for the adapter to find the CLI login
+            PATH = os.getenv("PATH"),
+            ACP_PATH_TO_CLAUDE_CODE_EXECUTABLE = vim.fn.exepath("claude"),
+            ACP_PERMISSION_MODE = "default", -- avante's default is "bypassPermissions"
+          },
+        },
+      },
+    },
+    dependencies = {
+      "nvim-lua/plenary.nvim",
+      "MunifTanjim/nui.nvim",
+      { "ColinKennedy/mega.cmdparse", dependencies = { "ColinKennedy/mega.logging" } },
+      "nvim-telescope/telescope.nvim",
+      "hrsh7th/nvim-cmp",
+      "nvim-tree/nvim-web-devicons",
+      "MeanderingProgrammer/render-markdown.nvim",
+    },
+  },
   { "neovim/nvim-lspconfig" },
   { "williamboman/mason.nvim" },
   { "williamboman/mason-lspconfig.nvim" },
