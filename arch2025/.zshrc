@@ -108,3 +108,11 @@ export PATH="$HOME/.local/bin:$PATH"
 # Pi: binary on PATH, then aliases/env/pi-vm-rebuild from dotfiles
 export PATH="/home/pablo/.pi/agent/bin:$PATH"
 source ~/workspace/dotfiles/pi/pi.zsh
+
+# CLAUDE ENVS
+export DISABLE_TELEMETRY=1
+export DISABLE_ERROR_REPORTING=1
+export DISABLE_FEEDBACK_COMMAND=1
+export CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1
+export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
+export CLAUDE_CODE_DISABLE_OFFICAL_MARKETPLACE_AUTOINSTALL=1
