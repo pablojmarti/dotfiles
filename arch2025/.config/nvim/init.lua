@@ -13,6 +13,10 @@ vim.lsp.enable('rust_analyzer')
 -- optionally enable 24-bit colour
 vim.opt.termguicolors = true
 
+-- reload buffers when an agent (avante / Claude) changes the file on disk
+vim.o.autoread = true
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold" }, { command = "checktime" })
+
 -- empty setup using defaults
 require("nvim-tree").setup()
 

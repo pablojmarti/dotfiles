@@ -131,6 +131,14 @@ return {
   { "mbbill/undotree" },
   { "tpope/vim-fugitive" },
   {
+    -- Colours uncommitted changes (e.g. Claude's edits via avante) inside the buffer itself
+    "lewis6991/gitsigns.nvim",
+    opts = {
+      linehl = true,    -- tint changed lines
+      word_diff = true, -- highlight the changed words
+    },
+  },
+  {
     "yetone/avante.nvim",
     event = "VeryLazy",
     version = false, -- avante recommends tracking latest, not tagged releases
@@ -139,6 +147,13 @@ return {
       -- Runs Claude Code via ACP (claude-agent-acp), so it uses the `claude` CLI login
       -- (Pro/Max subscription). Keep ANTHROPIC_API_KEY unset or it bills the API instead.
       provider = "claude-code",
+      behaviour = {
+        -- avante's default is true, which auto-approves every edit and command
+        auto_approve_tool_permissions = false,
+      },
+      selector = {
+        provider = "telescope", -- default "native" = vim.ui.select's numbered list
+      },
       acp_providers = {
         ["claude-code"] = {
           command = "claude-agent-acp",
