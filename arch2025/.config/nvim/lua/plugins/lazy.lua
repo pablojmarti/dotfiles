@@ -128,14 +128,6 @@ return {
   },
   { "nvim-lua/plenary.nvim", lazy = true },
 
-  {
-    "ThePrimeagen/harpoon",
-    branch = "harpoon2",
-    dependencies = {
-      {"nvim-lua/plenary.nvim"}
-    }
-  },
-
   { "mbbill/undotree" },
   { "tpope/vim-fugitive" },
   { "neovim/nvim-lspconfig" },
@@ -148,7 +140,4 @@ return {
   { "saadparwaiz1/cmp_luasnip" },
   { "neovim/nvim-lspconfig" },
   { "L3MON4D3/LuaSnip" },
-  { "stevearc/overseer.nvim",
-  opts = {},
-}
 }
